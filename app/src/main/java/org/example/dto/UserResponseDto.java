@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Email;
 @Data
 public class UserResponseDto {
     
-    private Long id;
+    private String id;
     @NotBlank(message = "Name must not be blank")
     private String name;
 

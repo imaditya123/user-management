@@ -3,17 +3,22 @@ import java.util.List;
 import java.util.Optional;
 
 import org.example.model.User;
-
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
+import org.springframework.data.mongodb.repository.Query;
+
 
 @Repository
-public interface UserRepository extends JpaRepository<User,Long> {
-       Optional<User> findByEmail(String email);
+public interface UserRepository extends MongoRepository<User,String> {
+
+    @Query("{ 'email' : ?0 }")
+    Optional<User> findByEmail(String email);
+
+    @Query("{ 'id' : ?0 }")
+    Optional<User> getReferenceById(String id);
+
     boolean existsByEmail(String email);
+
     
-    @Query("SELECT u FROM User u WHERE u.name LIKE %:name%")
-    List<User> searchByName(@Param("name") String name);
+    
 }

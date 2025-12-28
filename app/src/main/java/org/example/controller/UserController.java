@@ -36,7 +36,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<UserResponseDto> getUser(@PathVariable @NotNull Long id) {
+    public ApiResponse<UserResponseDto> getUser(@PathVariable @NotNull String id) {
         return ApiResponse.success(userService.getUser(id), "User are fetched Successfully!");
     }
 
@@ -46,12 +46,12 @@ public class UserController {
     }
 
     @PatchMapping("/{id}")
-    public ApiResponse<UserResponseDto> updateUser(@PathVariable @NotNull Long id,@RequestBody UserUpdateDto user) {
+    public ApiResponse<UserResponseDto> updateUser(@PathVariable @NotNull String id,@RequestBody UserUpdateDto user) {
         return ApiResponse.success(userService.updateUser(id,user), "User are updated Successfully!");
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<UserResponseDto> deleteUser(@PathVariable @NotNull Long id) {
+    public ApiResponse<UserResponseDto> deleteUser(@PathVariable @NotNull String id) {
         return ApiResponse.success(userService.deleteUser(id), "User is deleted Successfully!");
     }
     

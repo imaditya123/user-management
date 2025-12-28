@@ -24,9 +24,9 @@ repositories {
 dependencies {
     implementation(libs.guava)
     implementation("org.springframework.boot:spring-boot-starter-web")
-    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.springframework.boot:spring-boot-starter-data-mongodb")
     implementation("org.springframework.boot:spring-boot-starter-validation")
-    implementation("org.springframework.boot:spring-boot-starter-jdbc")
+    // implementation("org.springframework.boot:spring-boot-starter-jdbc")
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0")
 
 
@@ -34,7 +34,8 @@ dependencies {
     implementation("org.mapstruct:mapstruct:$mapstructVersion")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-    runtimeOnly("com.h2database:h2")
+    // runtimeOnly("com.h2database:h2")
+    implementation("io.mongock:mongock-springboot:5.4.0")
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
     annotationProcessor("org.mapstruct:mapstruct-processor:$mapstructVersion")

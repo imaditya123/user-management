@@ -10,19 +10,6 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 
-// @Mapper(componentModel = "spring")
-// public interface UserMapper {
-
-//     @Mapping(target = "id", ignore = true)
-//     User toEntity(UserRequestDto dto);
-
-//     UserResponseDto toDto(User user);
-
-//     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-//     void updateUserFromDto(UserUpdateDto dto, @MappingTarget User user);
-    
-// }
-
 
 @Mapper(componentModel = "spring")
 public interface UserMapper{
@@ -31,6 +18,9 @@ public interface UserMapper{
     @Mapping(target = "id", ignore = true)
     User toEntity(UserRequestDto dto);
 
+    
+
+    @Mapping(target = "id", ignore = true)
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     void updateUserFromDto(UserUpdateDto dto, @MappingTarget User user);
 
